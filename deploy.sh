@@ -5,7 +5,7 @@ cd "$APP_DIR"
 echo "==> Updating source"
 git pull --ff-only
 echo "==> Installing dependencies"
-npm ci
+npm install --no-audit --no-fund
 echo "==> Building application"
 npm run build
 echo "==> Starting/reloading PM2 process"
