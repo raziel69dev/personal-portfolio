@@ -4,3 +4,28 @@
 @media(max-width:800px){.wrap{width:calc(100% - 40px)}.header{height:72px;padding:0 20px}.nav{gap:17px}.nav a{font-size:10px}.header-cta{display:none}.mobile-cta{display:block;color:var(--lime);font-size:24px}.hero{min-height:unset;padding-top:42px;padding-bottom:50px}.hero-main{grid-template-columns:1fr;gap:35px;padding:65px 0 40px}.hero h1{font-size:clamp(49px,10vw,76px)}.hero-aside{max-width:360px}.hero-symbol{width:58px;height:58px}.hero-aside p{margin:13px 0}.hero-note{display:none}.section{padding-top:75px;padding-bottom:75px}.projects-grid{gap:12px}.project-art{height:170px}.project-info{padding:17px}.project-info h3{font-size:20px}.project-info p{font-size:11px}.project-meta{flex-direction:column;gap:5px}.statement{padding:75px 0}.statement-decoration{opacity:.17;right:-5%}.capabilities{grid-template-columns:1fr;gap:35px}.page{padding-top:45px;padding-bottom:80px}.page-title{margin-top:42px}.page-lead{font-size:16px}.service-row{grid-template-columns:35px 1fr 20px;gap:12px}.service-row p{grid-column:2/3;grid-row:2}.service-plus{grid-column:3;grid-row:1}.service-row h2{font-size:17px}.about-layout{grid-template-columns:1fr;gap:50px}.contact-panel{grid-template-columns:1fr}.case-details{gap:35px 30px}.footer{padding:50px 20px 22px}.footer-bottom{flex-wrap:wrap}.footer-bottom div{order:3;width:100%;padding-top:12px}}
 @media(max-width:520px){.wrap{width:calc(100% - 32px)}.brand-caption{font-size:8px}.nav{gap:12px}.nav a{font-size:9px}.hero-top{align-items:flex-start;gap:10px}.hero-index{font-size:8px}.hero h1{font-size:clamp(43px,11vw,57px)}.hero-bottom{flex-wrap:wrap}.button{padding:13px 14px;gap:15px;font-size:10px}.projects-grid{grid-template-columns:1fr}.project-art{height:190px}.section-head{align-items:flex-end}.section-head h2,.capabilities h2{font-size:43px}.statement h2{font-size:43px}.page-title{font-size:clamp(43px,12vw,62px)}.page-kicker>span:last-child{font-size:8px}.service-row{grid-template-columns:28px 1fr 18px}.service-row h2{font-size:15px}.service-row p{font-size:11px}.inline-cta{padding:25px}.case-art{height:240px}.case-details{grid-template-columns:1fr;gap:28px}.contact-panel{padding:23px}.footer-line{margin-bottom:45px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Motion system: restrained, fast and respectful of reduced-motion preferences. */
+@keyframes page-enter{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes hero-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbit-turn{to{transform:rotate(335deg)}}
+@keyframes pulse-glow{0%,100%{opacity:.65;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes ticker-drift{from{transform:translateX(0)}to{transform:translateX(-22%)}}
+.page-transition{animation:page-enter .55s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation:hero-rise .8s .08s both cubic-bezier(.2,.7,.2,1)}
+.hero-aside{animation:hero-rise .8s .2s both cubic-bezier(.2,.7,.2,1)}
+.hero-bottom{animation:hero-rise .8s .3s both cubic-bezier(.2,.7,.2,1)}
+.symbol-ring{animation:orbit-turn 24s linear infinite}
+.symbol-core{animation:pulse-glow 3s ease-in-out infinite}
+.ticker div{width:max-content;min-width:100%;animation:ticker-drift 32s linear infinite}
+.ticker:hover div{animation-play-state:paused}
+.project-card{transform:translateY(0);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.project-card:hover{transform:translateY(-7px);box-shadow:0 18px 55px #0005}
+.project-card:hover .art-orbit.orbit-one{transform:rotate(12deg) scale(1.08);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover .art-node{animation:pulse-glow 1.2s ease-in-out infinite}
+.text-link,.nav a,.header-cta{transition:color .25s,border-color .25s}
+.button{transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,box-shadow .25s}
+.button-primary:hover{box-shadow:0 8px 30px #c7f36b2b}
+.cap-list>div{transition:padding-left .25s,border-color .25s}
+.cap-list>div:hover{padding-left:9px;border-color:#637b48}
+@media(prefers-reduced-motion:reduce){.page-transition,.hero h1,.hero-aside,.hero-bottom,.symbol-ring,.symbol-core,.ticker div{animation:none!important}}
