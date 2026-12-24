@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { site } from "@/config/site";
+export function Footer(){return <footer className="footer"><div><span className="eyebrow">НА СВЯЗИ</span><p className="footer-line">Есть задача?<br/><Link href="/contact">Давайте разберёмся.</Link></p></div><div className="footer-bottom"><span>© {new Date().getFullYear()} · {site.title}</span><div><Link href="/projects">Проекты</Link><Link href="/services">Услуги</Link><Link href="/contact">Контакт</Link></div><span className="footer-status"><i/> Открыт к проектам</span></div></footer>}
