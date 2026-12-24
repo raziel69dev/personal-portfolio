@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Креатив и контент",
-  description: "Авторский блог, самостоятельно созданные видео, фотопортфолио и дизайн.",
+  description: "Портфолио креативных работ: авторский блог, самостоятельно созданные и смонтированные видео, фотография, графический и цифровой дизайн.",
+  keywords: ["креативное портфолио", "видеопроизводство", "видеомонтаж", "фотопортфолио", "графический дизайн", "цифровой дизайн", "авторский блог"],
+  alternates: site.url ? { canonical: `${site.url}/creative` } : undefined,
+  openGraph: { type: "website", title: "Креативное портфолио — видео, фото и дизайн", description: "Авторский контент, видеоработы, фотография и дизайн.", ...(site.url ? { url: `${site.url}/creative` } : {}) },
 };
 
 const categories = [
