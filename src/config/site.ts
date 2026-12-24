@@ -2,7 +2,7 @@ export const site = {
   name: "Digital Product Developer",
   title: "AI Product Developer & Technical Product Lead",
   description: "Разработка AI-приложений, SaaS-платформ и систем автоматизации — от архитектуры и MVP до работающего продукта.",
-  url: "https://example.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "",
   email: "",
   telegram: "",
   location: "Работаю удалённо",
